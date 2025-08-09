@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Professional Sidebar App</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f4f6f8;
+      overflow-x: hidden;
+      color: #333;
+    }
+    .container {
+      display: flex;
+      min-height: 100vh;
+      transition: margin-left 0.3s ease;
+    }
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: -260px;
+      width: 250px;
+      height: 100vh;
+      background-color: #212529;
+      color: white;
+      transition: left 0.3s ease;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+    }
+    .sidebar.open {
+      left: 0;
+    }
+    .sidebar .logo {
+      padding: 20px;
+      font-size: 1.5rem;
+      text-align: center;
+      background-color: #343a40;
+      border-bottom: 1px solid #495057;
+      font-weight: bold;
+    }
+    .nav-links {
+      list-style: none;
+      padding: 20px 0;
+      flex: 1;
+    }
+    .nav-links li {
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .nav-links li:hover {
+      background-color: #495057;
+    }
+    .nav-links i {
+      margin-right: 15px;
+    }
+    .toggle-btn {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 1100;
+      background-color: #0d6efd;
+      color: white;
+      border: none;
+      padding: 10px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 18px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+    .main-content {
+      flex: 1;
+      margin-left: 0;
+      padding: 40px 20px;
+      transition: margin-left 0.3s ease;
+    }
+    .sidebar.open ~ .main-content {
+      margin-left: 250px;
+    }
+    .section {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+    .section.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      margin-bottom: 20px;
+    }
+    .card img {
+      width: 100%;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    button.primary-btn {
+      background-color: #0d6efd;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 100%;
+        left: -100%;
+      }
+      .sidebar.open {
+        left: 0;
+      }
+      .sidebar.open ~ .main-content {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <button class="toggle-btn" id="toggleBtn">
+    <i class="fas fa-bars"></i>
+  </button>
+
+  <div class="container">
+    <aside class="sidebar" id="sidebar">
+      <div class="logo">My App</div>
+      <ul class="nav-links">
+        <li data-section="dashboard"><i class="fas fa-tachometer-alt"></i>Dashboard</li>
+        <li data-section="profile"><i class="fas fa-user"></i>Profile</li>
+        <li data-section="messages"><i class="fas fa-envelope"></i>Messages</li>
+        <li data-section="tasks"><i class="fas fa-tasks"></i>Tasks</li>
+        <li data-section="reports"><i class="fas fa-chart-bar"></i>Reports</li>
+        <li data-section="settings"><i class="fas fa-cog"></i>Settings</li>
+        <li data-section="help"><i class="fas fa-question-circle"></i>Help</li>
+        <li data-section="logout"><i class="fas fa-sign-out-alt"></i>Logout</li>
+      </ul>
+    </aside>
+
+    <div class="main-content" id="mainContent">
+      <div id="dashboard" class="section active">
+        <h2>Dashboard</h2>
+        <div class="card">
+          <img src="https://source.unsplash.com/600x300/?office,work" alt="Office">
+          <p>Welcome to your dashboard. View your latest updates and analytics here.</p>
+        </div>
+      </div>
+      <div id="profile" class="section">
+        <h2>Profile</h2>
+        <div class="card">
+          <img src="https://source.unsplash.com/600x300/?portrait,person" alt="Profile">
+          <p>Edit your profile details, update your password, and manage account settings.</p>
+          <button class="primary-btn">Edit Profile</button>
+        </div>
+      </div>
+      <div id="messages" class="section">
+        <h2>Messages</h2>
+        <div class="card">
+          <p>You have no new messages.</p>
+          <button class="primary-btn">Compose</button>
+        </div>
+      </div>
+      <div id="tasks" class="section">
+        <h2>Tasks</h2>
+        <div class="card">
+          <ul>
+            <li>✔ Complete project proposal</li>
+            <li>✔ Attend client meeting</li>
+            <li>❌ Submit monthly report</li>
+          </ul>
+        </div>
+      </div>
+      <div id="reports" class="section">
+        <h2>Reports</h2>
+        <div class="card">
+          <p>Download your monthly or yearly reports here.</p>
+          <button class="primary-btn">Download Report</button>
+        </div>
+      </div>
+      <div id="settings" class="section">
+        <h2>Settings</h2>
+        <div class="card">
+          <p>Change theme, manage notifications, and adjust privacy preferences.</p>
+        </div>
+      </div>
+      <div id="help" class="section">
+        <h2>Help</h2>
+        <div class="card">
+          <p>Need assistance? Check out our FAQ or contact support.</p>
+        </div>
+      </div>
+      <div id="logout" class="section">
+        <h2>Logout</h2>
+        <div class="card">
+          <p>You have successfully logged out.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const toggleBtn = document.getElementById('toggleBtn');
+    const sidebar = document.getElementById('sidebar');
+    const navLinks = document.querySelectorAll('.nav-links li');
+    const sections = document.querySelectorAll('.section');
+
+    toggleBtn.addEventListener('click', () => {
+      sidebar.classList.toggle('open');
+    });
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        const target = link.getAttribute('data-section');
+
+        sections.forEach(section => section.classList.remove('active'));
+        document.getElementById(target).classList.add('active');
+
+        if (window.innerWidth < 768) {
+          sidebar.classList.remove('open');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
